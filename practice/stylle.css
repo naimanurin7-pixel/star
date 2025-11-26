@@ -1,0 +1,86 @@
+body{
+    margin: 0%;
+}
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    background-color: skyblue;
+}
+.nav-links{
+    display: flex;
+    list-style-type: none;
+    gap: 20px;
+
+}
+.nav-links li a{
+    text-decoration: none;
+    color: aliceblue;
+}
+section{
+    height: 60vh;
+}
+.card-container{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.card{
+    background-color: rgb(9, 9, 10);
+    color: white;
+    padding: 25px;
+    transition:cubic-bezier(0.895, 0.03, 0.685, 0.22)
+}
+.card:hover{
+    transform: translateY(-10px);
+
+}
+#menu-toggle{
+    display:none;
+}
+.hamburger{
+    display: none;
+    font-size: 25px;
+    color: white;
+    cursor: pointer;
+}
+@media (max-width:600px){
+    .hamburger{
+    display: block;
+}
+#menu-toggle:checked ~ .nav-links {
+  display: flex;
+}
+
+    .box{
+        background-color: aqua;
+    }
+
+    .nav-links{
+        display: none;
+        position: absolute;
+        gap: 15px;
+        text-align: center;
+    }
+    .card-container{
+        grid-template-columns: 1fr;
+    }
+    @keyframes shrink {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.9);
+  }
+}
+
+/* Apply on hover or tap */
+.card:hover {
+  animation: shrink 0.2s ease forwards;
+}
+
+}
+
